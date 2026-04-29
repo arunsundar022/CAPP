@@ -1,4 +1,6 @@
-# CAPP (Expo)
+# CAPP — Comprehensive Athlete Performance Platform
+
+CAPP is a premium, high-performance fitness and athletic development mobile application. Built with **React Native**, **Expo**, and **TypeScript**, it features real-time workout logging, skill-tree progression tracking, and health metric integration with a sleek, dark-mode design.
 
 Cross-platform **Android + iOS + web** UI built with **Expo (React Native)** and TypeScript.
 
