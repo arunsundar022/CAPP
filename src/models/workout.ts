@@ -31,6 +31,10 @@ export interface SetLog {
   reps?: number;
   durationSec?: number;
   completedAt: string;
+  weightKg?: number;
+  rpe?: number;
+  isPR?: boolean;
+  notes?: string;
 }
 
 export interface WorkoutSession {
@@ -40,4 +44,8 @@ export interface WorkoutSession {
   completedAt?: string;
   status: 'in_progress' | 'completed' | 'abandoned';
   logs: SetLog[];
+  programId?: string;
+  programWeek?: number;
+  programDay?: number;
+  totalVolumeKg?: number;
 }

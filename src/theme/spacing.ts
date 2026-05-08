@@ -8,7 +8,8 @@ export const CappSpacing = {
   xl: 20,
   xxl: 24,
 
-  cornerSmall: 12,
-  cornerMedium: 16,
+  // iOS standard: small interactive = 10, action buttons = 14, cards = 20
+  cornerSmall: 10,
+  cornerMedium: 14,
   cornerLarge: 20,
 } as const;

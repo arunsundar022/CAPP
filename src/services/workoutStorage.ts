@@ -21,6 +21,7 @@ export interface CompletedWorkout {
   durationSec: number;
   completedAt: string;
   totalSets: number;
+  totalVolumeKg?: number;
   exercises: {
     name: string;
     sets: number;

@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { UserProfile } from '../models/user';
 
 const PROFILE_KEY = '@capp_profile';
 
-export interface UserProfile {
-  name: string;
-  weeklyGoalSessions: number;
-}
-
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Alex',
+  name: 'Athlete',
   weeklyGoalSessions: 4,
 };
 
@@ -21,7 +17,7 @@ export function useProfile() {
     async function load() {
       const raw = await AsyncStorage.getItem(PROFILE_KEY);
       if (raw) {
-        setProfile(JSON.parse(raw));
+        try { setProfile(JSON.parse(raw)); } catch { /* ignore corrupt data */ }
       }
       setLoading(false);
     }
@@ -29,14 +25,10 @@ export function useProfile() {
   }, []);
 
   const updateProfile = async (updates: Partial<UserProfile>) => {
-    const newProfile = { ...profile, ...updates };
+    const newProfile = { ...profile, ...updates, updatedAt: new Date().toISOString() };
     setProfile(newProfile);
     await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(newProfile));
   };
 
-  return {
-    profile,
-    loading,
-    updateProfile,
-  };
+  return { profile, loading, updateProfile };
 }

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "bodyweight_squat",
+    "name": "Bodyweight Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "calves"],
+    "instructions": [
+      "Stand with feet shoulder-width apart, toes slightly out.",
+      "Push hips back and bend knees, lowering until thighs are parallel to the floor.",
+      "Keep chest up and heels flat on the floor.",
+      "Drive through the heels to stand back up."
+    ],
+    "commonMistakes": ["Heels lifting", "Knees caving inward", "Rounding the back"],
+    "progressionTo": ["jump_squat", "split_squat"],
+    "imageAsset": "bodyweight_squat",
+    "linkedSkillId": "bodyweight_squat"
+  },
+  {
+    "id": "jump_squat",
+    "name": "Jump Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "calves"],
+    "instructions": [
+      "Lower into a squat, thighs parallel to the floor.",
+      "Explode upward and jump as high as possible.",
+      "Land softly with bent knees to absorb impact.",
+      "Immediately lower into the next squat."
+    ],
+    "regressionFrom": ["bodyweight_squat"],
+    "progressionTo": ["split_squat"],
+    "imageAsset": "jump_squat"
+  },
+  {
+    "id": "split_squat",
+    "name": "Split Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Step one foot forward, one foot back in a staggered stance.",
+      "Lower your back knee toward the floor.",
+      "Keep front knee over (not past) the toes.",
+      "Press through the front heel to return to start."
+    ],
+    "regressionFrom": ["bodyweight_squat"],
+    "progressionTo": ["bulgarian_split_squat"],
+    "imageAsset": "split_squat"
+  },
+  {
+    "id": "bulgarian_split_squat",
+    "name": "Bulgarian Split Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Place your rear foot on a bench or elevated surface.",
+      "Lower your front thigh to parallel or below.",
+      "Keep your torso upright.",
+      "Drive through the front heel to press back up."
+    ],
+    "commonMistakes": ["Front knee caving in", "Leaning too far forward"],
+    "regressionFrom": ["split_squat"],
+    "progressionTo": ["pistol_squat_box", "shrimp_squat_assisted"],
+    "imageAsset": "bulgarian_split_squat",
+    "linkedSkillId": "shrimp_squat"
+  },
+  {
+    "id": "step_down",
+    "name": "Single-Leg Step-Down",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Stand on one leg at the edge of a step or low box.",
+      "Slowly lower the opposite heel toward the floor, bending the standing knee.",
+      "Keep the knee tracking over the toes.",
+      "Return to standing with the same control."
+    ],
+    "regressionFrom": ["split_squat"],
+    "progressionTo": ["pistol_squat_box"],
+    "imageAsset": "step_down"
+  },
+  {
+    "id": "pistol_squat_box",
+    "name": "Box Pistol Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "calves"],
+    "instructions": [
+      "Stand on one leg in front of a low box or bench.",
+      "Extend the non-working leg in front. Sit back and down onto the box.",
+      "Stand back up using only the working leg.",
+      "Gradually lower the box height over time."
+    ],
+    "regressionFrom": ["step_down", "bulgarian_split_squat"],
+    "progressionTo": ["pistol_squat_assisted"],
+    "imageAsset": "pistol_squat_box"
+  },
+  {
+    "id": "pistol_squat_assisted",
+    "name": "Assisted Pistol Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "calves"],
+    "instructions": [
+      "Hold onto a door frame, pole, or TRX for balance.",
+      "Extend one leg forward and slowly squat on the other.",
+      "Lower until the working thigh is below parallel.",
+      "Use minimal assistance — only enough to maintain balance."
+    ],
+    "regressionFrom": ["pistol_squat_box"],
+    "progressionTo": ["pistol_squat"],
+    "imageAsset": "pistol_squat_assisted"
+  },
+  {
+    "id": "pistol_squat",
+    "name": "Pistol Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "calves"],
+    "instructions": [
+      "Stand on one leg. Extend the other leg straight in front of you.",
+      "Slowly lower into a full squat — thigh past parallel, heel stays flat.",
+      "Pause at the bottom, then drive through the heel to stand.",
+      "Keep the non-working leg straight and off the floor throughout."
+    ],
+    "commonMistakes": ["Heel lifting", "Leaning excessively forward", "Knee caving"],
+    "regressionFrom": ["pistol_squat_assisted"],
+    "imageAsset": "pistol_squat",
+    "linkedSkillId": "pistol_squat"
+  },
+  {
+    "id": "shrimp_squat_assisted",
+    "name": "Assisted Shrimp Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Stand on one leg, hold the other foot behind you.",
+      "Hold onto a wall or post for balance.",
+      "Lower until the rear knee taps the floor.",
+      "Stand back up by driving through the front heel."
+    ],
+    "regressionFrom": ["bulgarian_split_squat"],
+    "progressionTo": ["shrimp_squat"],
+    "imageAsset": "shrimp_squat_assisted",
+    "linkedSkillId": "shrimp_squat"
+  },
+  {
+    "id": "shrimp_squat",
+    "name": "Shrimp Squat",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Stand on one leg, hold the other foot behind you.",
+      "Lower until the rear knee nearly touches the floor.",
+      "Keep torso upright and front knee tracking over toes.",
+      "Stand back up under full control."
+    ],
+    "regressionFrom": ["shrimp_squat_assisted"],
+    "progressionTo": [],
+    "imageAsset": "shrimp_squat",
+    "linkedSkillId": "shrimp_squat"
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Glute Bridge",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Lie on your back, knees bent, feet flat on the floor.",
+      "Drive hips up by squeezing glutes until body forms a straight line.",
+      "Hold at the top for a moment, then lower.",
+      "Keep your core braced."
+    ],
+    "progressionTo": ["single_leg_glute_bridge"],
+    "imageAsset": "glute_bridge"
+  },
+  {
+    "id": "single_leg_glute_bridge",
+    "name": "Single-Leg Glute Bridge",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["glutes"],
+    "musclesSecondary": ["hamstrings"],
+    "instructions": [
+      "Lie on your back, one knee bent with foot flat, other leg extended.",
+      "Drive hips up using one leg — squeeze the glute hard at the top.",
+      "Hips should stay level — don't rotate.",
+      "Lower with control."
+    ],
+    "regressionFrom": ["glute_bridge"],
+    "progressionTo": ["nordic_curl"],
+    "imageAsset": "single_leg_glute_bridge"
+  },
+  {
+    "id": "nordic_curl",
+    "name": "Nordic Hamstring Curl",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["none"],
+    "musclesPrimary": ["hamstrings"],
+    "musclesSecondary": ["glutes"],
+    "instructions": [
+      "Kneel with ankles anchored under a bar or held by a partner.",
+      "Lower your body toward the floor by resisting with your hamstrings alone.",
+      "Use hands to catch yourself at the bottom.",
+      "Curl back up using hamstrings or assist with hands."
+    ],
+    "commonMistakes": ["Hinging at the hips", "Dropping too fast without control"],
+    "regressionFrom": ["single_leg_glute_bridge"],
+    "imageAsset": "nordic_curl"
+  },
+  {
+    "id": "calf_raise",
+    "name": "Calf Raise",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["calves"],
+    "musclesSecondary": [],
+    "instructions": [
+      "Stand with feet hip-width apart.",
+      "Rise onto the balls of both feet as high as possible.",
+      "Hold briefly at the top.",
+      "Lower slowly under control."
+    ],
+    "progressionTo": ["single_leg_calf_raise"],
+    "imageAsset": "calf_raise"
+  },
+  {
+    "id": "single_leg_calf_raise",
+    "name": "Single-Leg Calf Raise",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["calves"],
+    "musclesSecondary": [],
+    "instructions": [
+      "Balance on one foot. Hold a wall lightly for balance only.",
+      "Rise onto the ball of your foot as high as possible.",
+      "Hold briefly, then lower with full control.",
+      "Switch feet."
+    ],
+    "regressionFrom": ["calf_raise"],
+    "imageAsset": "single_leg_calf_raise"
+  },
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "chest"],
+    "musclesSecondary": ["shoulders", "triceps", "abs"],
+    "instructions": [
+      "From standing, drop hands to the floor and jump feet back to a plank.",
+      "Perform a push-up.",
+      "Jump feet to hands, then explode upward into a jump.",
+      "Land softly and repeat."
+    ],
+    "commonMistakes": ["Skipping the push-up", "Landing hard with straight legs"],
+    "progressionTo": [],
+    "imageAsset": "burpee"
+  },
+  {
+    "id": "lateral_lunge",
+    "name": "Lateral Lunge",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "glutes"],
+    "musclesSecondary": ["hamstrings", "hip_flexors"],
+    "instructions": [
+      "Stand feet together. Step one foot wide to the side.",
+      "Shift your weight to that side, bending the knee over the toes.",
+      "Keep the other leg straight.",
+      "Push off to return to center, then alternate sides."
+    ],
+    "progressionTo": [],
+    "imageAsset": "lateral_lunge"
+  },
+  {
+    "id": "tuck_jump",
+    "name": "Tuck Jump",
+    "category": "legs",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["quads", "calves"],
+    "musclesSecondary": ["glutes", "abs"],
+    "instructions": [
+      "Jump up explosively.",
+      "At the peak, pull both knees up toward your chest.",
+      "Release and land softly with bent knees.",
+      "Immediately repeat."
+    ],
+    "progressionTo": [],
+    "imageAsset": "tuck_jump"
+  }
+]

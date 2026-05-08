@@ -1,566 +1,358 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ScrollView, StyleSheet, Text, View, ActivityIndicator, Pressable, Modal, TextInput } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from '@react-navigation/native';
+import { ScrollView, StyleSheet, Text, View, ActivityIndicator, Pressable } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { getRichExerciseById } from '../data/exercises';
 import { getExerciseById, WORKOUT_TEMPLATES } from '../data/workouts';
 import { useHealth } from '../hooks/useHealth';
 import { useWorkoutHistory } from '../hooks/useWorkoutHistory';
 import { useProfile } from '../hooks/useProfile';
+import { useSkills } from '../hooks/useSkills';
+import type { MainAppParamList } from '../navigation/types';
 import { CappColors, CappSpacing } from '../theme';
 
+type NavProp = NativeStackNavigationProp<MainAppParamList>;
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function calcStreak(history: { completedAt: string }[]): number {
+  if (!history.length) return 0;
+  const sorted = [...history].sort(
+    (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
+  );
+  let streak = 0;
+  let prev = new Date(); prev.setHours(0, 0, 0, 0);
+  for (const s of sorted) {
+    const d = new Date(s.completedAt); d.setHours(0, 0, 0, 0);
+    if ((prev.getTime() - d.getTime()) / 86400000 <= 1) { streak++; prev = d; }
+    else break;
+  }
+  return streak;
+}
+
+function calcWeekSessions(history: { completedAt: string }[]) {
+  const ago = new Date(); ago.setDate(ago.getDate() - 7);
+  return history.filter(s => new Date(s.completedAt) >= ago).length;
+}
+
 export default function HomeScreen() {
+  const navigation = useNavigation<NavProp>();
   const { healthData, loading: healthLoading } = useHealth();
   const { history, refresh: refreshHistory } = useWorkoutHistory();
-  const { profile, updateProfile } = useProfile();
-  
-  const [showSettings, setShowSettings] = useState(false);
-  const [tempName, setTempName] = useState('');
+  const { profile } = useProfile();
+  const { nodes } = useSkills();
+  const { top } = useSafeAreaInsets();
+  const tabBarHeight = useBottomTabBarHeight();
 
-  useEffect(() => {
-    setTempName(profile.name);
-  }, [profile.name]);
+  useFocusEffect(useCallback(() => { refreshHistory(); }, [refreshHistory]));
 
   const today = WORKOUT_TEMPLATES[0];
-
-  useFocusEffect(
-    useCallback(() => {
-      refreshHistory();
-    }, [refreshHistory])
-  );
-
-  const handleSaveProfile = () => {
-    updateProfile({ name: tempName });
-    setShowSettings(false);
-  };
-  
-  const rows = today.exercises
-    .slice()
+  const exercises = today.exercises
     .sort((a, b) => a.order - b.order)
-    .map((row) => {
-      const exercise = getExerciseById(row.exerciseId);
-      const name = exercise?.name ?? row.exerciseId;
-      const detail =
-        row.reps != null ? `${row.sets} x ${row.reps} reps` : `${row.sets} x ${row.durationSec ?? 0}s`;
+    .map(row => {
+      const name = getRichExerciseById(row.exerciseId)?.name ?? getExerciseById(row.exerciseId)?.name ?? row.exerciseId;
+      const detail = row.reps != null ? `${row.sets}×${row.reps}` : `${row.sets}×${row.durationSec}s`;
       return { id: row.exerciseId, name, detail };
     });
 
   if (healthLoading && !healthData) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={[styles.root, { paddingTop: top }]}>
         <View style={styles.centered}>
           <ActivityIndicator color={CappColors.accent} size="large" />
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
   const isConnected = healthData?.isConnected ?? false;
   const score = isConnected ? healthData?.readinessScore ?? 0 : 0;
-  
-  const getMessage = (s: number) => {
-    if (!isConnected) return "Connect health data to see your readiness";
-    if (s > 80) return "Great — you're ready to train hard today";
-    if (s > 60) return "Feeling good — a steady session is recommended";
-    return "Recovery needed — consider a light mobility day";
-  };
+  const streak = calcStreak(history);
+  const weekSessions = calcWeekSessions(history);
+  const unlockedSkills = nodes.filter(n => n.state === 'unlocked').length;
 
-  const chips = isConnected ? [
-    `HRV ${healthData?.hrv}ms`,
-    `Sleep ${healthData?.sleepHours}h`,
-    `Resting HR ${healthData?.restingHR}`,
-  ] : ['No health data connected'];
-
-  const stats = [
-    { label: 'Day streak', value: '12', delta: 'Personal best' },
-    { label: 'Completed', value: history.length.toString(), delta: 'Sessions' },
-    { label: 'Skills unlocked', value: isConnected ? '7' : '?', delta: '2 close to next' },
-    { label: 'Weekly Goal', value: `${history.length}/${profile.weeklyGoalSessions}`, delta: 'Sessions' },
-  ];
+  const readinessLabel =
+    !isConnected ? 'Connect health to see readiness'
+    : score > 80 ? 'Great — ready to train hard'
+    : score > 60 ? 'Feeling good — steady session'
+    : 'Recovery day recommended';
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <View style={[styles.root, { paddingTop: top }]}>
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: 110 }]}
+        contentContainerStyle={[styles.content, { paddingBottom: tabBarHeight + 16 }]}
         showsVerticalScrollIndicator={false}
       >
-        <Animated.View entering={FadeInDown.duration(600)} style={styles.header}>
+
+        {/* ── Header ─────────────────────────────────────────────── */}
+        <Animated.View entering={FadeInDown.duration(500)} style={styles.header}>
           <View>
-            <Text style={styles.greeting}>GOOD MORNING</Text>
+            <Text style={styles.greeting}>{getGreeting()},</Text>
             <Text style={styles.username}>{profile.name}</Text>
           </View>
-          <Pressable style={styles.profileBtn} onPress={() => {
-            setTempName(profile.name);
-            setShowSettings(true);
-          }}>
-            <View style={styles.profileAvatar}>
-              <Text style={styles.avatarText}>{profile.name.charAt(0).toUpperCase()}</Text>
+          <Pressable onPress={() => navigation.navigate('Profile')}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarLetter}>{profile.name.charAt(0).toUpperCase()}</Text>
             </View>
           </Pressable>
         </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(100).duration(600)} style={styles.readinessOuter}>
+        {/* ── Readiness hero ──────────────────────────────────────── */}
+        <Animated.View entering={FadeInDown.delay(80).duration(500)}>
           <LinearGradient
-            colors={[CappColors.readinessGradientStart, CappColors.readinessGradientEnd]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.readinessGradient}
+            colors={['#141F08', '#0E1A05']}
+            start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+            style={styles.readinessCard}
           >
-            <Text style={styles.readinessLabel}>TODAY'S READINESS</Text>
+            <View style={styles.readinessTop}>
+              <View style={styles.readinessLeft}>
+                <Text style={styles.readinessKicker}>READINESS</Text>
+                <View style={styles.scoreRow}>
+                  <Text style={styles.scoreNum}>{isConnected ? score : '--'}</Text>
+                  {isConnected && <Text style={styles.scoreSuffix}>/ 100</Text>}
+                </View>
+                <Text style={styles.readinessSub}>{readinessLabel}</Text>
+              </View>
 
-            <View style={styles.scoreRow}>
-              <View style={styles.scoreMain}>
-                <Text style={styles.scoreNum}>{isConnected ? score : '--'}</Text>
-                {isConnected && <Text style={styles.scorePct}>%</Text>}
+              {/* Circular score ring */}
+              <View style={styles.ringOuter}>
+                <View style={[styles.ringFill, { opacity: isConnected ? 1 : 0.3 }]}>
+                  <Text style={styles.ringPct}>{isConnected ? `${score}%` : '--'}</Text>
+                </View>
               </View>
             </View>
 
-            <View style={styles.barBlock}>
-              <View style={styles.barTrack}>
-                <View style={[styles.barFill, { width: `${score}%` }]} />
-              </View>
-              <Text style={styles.readinessSub}>{getMessage(score)}</Text>
+            {/* Progress bar */}
+            <View style={styles.barTrack}>
+              <LinearGradient
+                colors={[CappColors.accent, '#8FBF25']}
+                start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+                style={[styles.barFill, { width: `${isConnected ? score : 0}%` }]}
+              />
             </View>
 
-            <View style={styles.chips}>
-              {chips.map((chip) => (
-                <Chip key={chip} label={chip} />
-              ))}
-            </View>
+            {/* Health metric chips */}
+            {isConnected && (
+              <View style={styles.chips}>
+                {[
+                  { icon: 'pulse', label: `HRV ${healthData?.hrv}ms` },
+                  { icon: 'moon', label: `Sleep ${healthData?.sleepHours}h` },
+                  { icon: 'heart', label: `HR ${healthData?.restingHR}` },
+                ].map(c => (
+                  <View key={c.label} style={styles.chip}>
+                    <Ionicons name={c.icon as any} size={10} color={CappColors.accent} />
+                    <Text style={styles.chipText}>{c.label}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
           </LinearGradient>
         </Animated.View>
 
-        <View style={styles.statsGrid}>
-          {stats.map((stat, i) => (
-            <Animated.View 
-              key={stat.label} 
-              entering={FadeInDown.delay(200 + i * 50).duration(600)} 
-              style={styles.statCard}
-            >
-              <Text style={styles.statValue}>{stat.value}</Text>
-              <Text style={styles.statLabel}>{stat.label}</Text>
-              <Text style={styles.statDelta}>{stat.delta}</Text>
-            </Animated.View>
+        {/* ── Quick stats ─────────────────────────────────────────── */}
+        <Animated.View entering={FadeInDown.delay(160).duration(500)} style={styles.statsRow}>
+          {[
+            { icon: 'flame', value: String(streak), label: 'Day streak', accent: streak > 0 },
+            { icon: 'calendar-outline', value: `${weekSessions}/${profile.weeklyGoalSessions}`, label: 'This week', accent: false },
+            { icon: 'trophy-outline', value: String(unlockedSkills), label: 'Skills', accent: false },
+          ].map(s => (
+            <View key={s.label} style={styles.statCard}>
+              <Ionicons
+                name={s.icon as any}
+                size={16}
+                color={s.accent ? CappColors.accent : CappColors.textSecondary}
+              />
+              <Text style={[styles.statValue, s.accent && styles.statValueAccent]}>{s.value}</Text>
+              <Text style={styles.statLabel}>{s.label}</Text>
+            </View>
           ))}
-        </View>
+        </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(400).duration(600)}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionLabel}>TODAY'S WORKOUT</Text>
-            <View style={styles.focusPill}>
-              <Text style={styles.focusPillText}>{today.focus}</Text>
+        {/* ── Today's workout ─────────────────────────────────────── */}
+        <Animated.View entering={FadeInDown.delay(240).duration(500)} style={styles.workoutCard}>
+          <View style={styles.workoutCardTop}>
+            <View>
+              <Text style={styles.workoutKicker}>TODAY'S WORKOUT</Text>
+              <Text style={styles.workoutTitle}>{today.focus}</Text>
+            </View>
+            <View style={styles.durationBadge}>
+              <Ionicons name="time-outline" size={12} color={CappColors.textSecondary} />
+              <Text style={styles.durationText}>~35 min</Text>
             </View>
           </View>
 
-          <View style={styles.todayCard}>
-            {rows.map((row, index) => (
-              <View key={row.id} style={[styles.exerciseRow, index === rows.length - 1 && styles.exerciseRowLast]}>
-                <View style={[styles.dot, index === rows.length - 1 && styles.dotMuted]} />
-                <Text style={[styles.exerciseName, index === rows.length - 1 && styles.exerciseNameMuted]}>
-                  {row.name}
-                </Text>
-                <Text style={[styles.exerciseDetail, index === rows.length - 1 && styles.exerciseDetailMuted]}>
-                  {row.detail}
-                </Text>
+          <View style={styles.exerciseList}>
+            {exercises.map((ex, i) => (
+              <View key={ex.id} style={[styles.exRow, i < exercises.length - 1 && styles.exRowBorder]}>
+                <View style={styles.exNum}>
+                  <Text style={styles.exNumText}>{i + 1}</Text>
+                </View>
+                <Text style={styles.exName}>{ex.name}</Text>
+                <Text style={styles.exDetail}>{ex.detail}</Text>
               </View>
             ))}
           </View>
+
+          <Pressable
+            style={styles.startBtn}
+            onPress={() => (navigation as any).navigate('Workout', { screen: 'ActiveWorkout', params: { templateId: today.id } })}
+          >
+            <Ionicons name="play" size={16} color={CappColors.textOnAccent} />
+            <Text style={styles.startBtnText}>Start Workout</Text>
+          </Pressable>
         </Animated.View>
 
+        {/* ── Recent sessions ─────────────────────────────────────── */}
         {history.length > 0 && (
-          <Animated.View entering={FadeInDown.delay(500).duration(600)}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>RECENT SESSIONS</Text>
-            </View>
-            <View style={styles.historyList}>
-              {history.slice(0, 3).map((item) => (
-                <View key={item.id} style={styles.historyCard}>
-                  <View style={styles.historyInfo}>
-                    <Text style={styles.historyFocus}>{item.focus}</Text>
-                    <Text style={styles.historyMeta}>
-                      {Math.floor(item.durationSec / 60)}m • {item.totalSets} sets • {new Date(item.completedAt).toLocaleDateString()}
+          <Animated.View entering={FadeInDown.delay(320).duration(500)}>
+            <Text style={styles.sectionLabel}>RECENT SESSIONS</Text>
+            <View style={styles.sessionList}>
+              {history.slice(0, 3).map((item, i) => (
+                <View key={item.id} style={[styles.sessionRow, i < Math.min(history.length, 3) - 1 && styles.sessionRowBorder]}>
+                  <View style={styles.sessionCheck}>
+                    <Ionicons name="checkmark" size={12} color={CappColors.accent} />
+                  </View>
+                  <View style={styles.sessionInfo}>
+                    <Text style={styles.sessionFocus}>{item.focus}</Text>
+                    <Text style={styles.sessionMeta}>
+                      {Math.floor(item.durationSec / 60)}m · {item.totalSets} sets · {new Date(item.completedAt).toLocaleDateString()}
                     </Text>
                   </View>
-                  <View style={styles.historyBadge}>
-                    <Text style={styles.historyBadgeText}>✓</Text>
-                  </View>
+                  {(item.totalVolumeKg ?? 0) > 0 && (
+                    <Text style={styles.sessionVol}>{item.totalVolumeKg?.toFixed(0)}kg</Text>
+                  )}
                 </View>
               ))}
             </View>
           </Animated.View>
         )}
+
       </ScrollView>
-
-      <Modal
-        visible={showSettings}
-        transparent
-        animationType="slide"
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Settings</Text>
-            
-            <Text style={styles.inputLabel}>Your Name</Text>
-            <TextInput
-              style={styles.input}
-              value={tempName}
-              onChangeText={setTempName}
-              placeholder="Enter name"
-              placeholderTextColor="#666"
-            />
-
-            <View style={styles.modalActions}>
-              <Pressable style={styles.modalBtnCancel} onPress={() => setShowSettings(false)}>
-                <Text style={styles.modalBtnCancelText}>Cancel</Text>
-              </Pressable>
-              <Pressable style={styles.modalBtnConfirm} onPress={handleSaveProfile}>
-                <Text style={styles.modalBtnConfirmText}>Save Changes</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    </SafeAreaView>
-  );
-}
-
-
-
-function Chip({ label }: { label: string }) {
-  return (
-    <View style={styles.chip}>
-      <Text style={styles.chipText}>{label}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: CappColors.background,
+  root: { flex: 1, backgroundColor: CappColors.background },
+  scroll: { flex: 1, backgroundColor: CappColors.background },
+  content: { paddingHorizontal: CappSpacing.xl, gap: CappSpacing.lg },
+  centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+
+  // Header
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: CappSpacing.sm },
+  greeting: { color: CappColors.textSecondary, fontSize: 14 },
+  username: { color: CappColors.textPrimary, fontSize: 26, fontWeight: '700', marginTop: 2 },
+  avatar: {
+    width: 42, height: 42, borderRadius: 21,
+    backgroundColor: CappColors.accent, alignItems: 'center', justifyContent: 'center',
   },
-  scroll: {
-    flex: 1,
+  avatarLetter: { color: CappColors.textOnAccent, fontWeight: '800', fontSize: 18 },
+
+  // Readiness card
+  readinessCard: { borderRadius: CappSpacing.cornerLarge, padding: CappSpacing.xl, gap: CappSpacing.md },
+  readinessTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  readinessLeft: { flex: 1, gap: 4 },
+  readinessKicker: { color: CappColors.accentMuted, fontSize: 11, fontWeight: '700', letterSpacing: 1.4 },
+  scoreRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
+  scoreNum: { color: CappColors.accent, fontSize: 52, fontWeight: '800', lineHeight: 56 },
+  scoreSuffix: { color: CappColors.accentMuted, fontSize: 16, fontWeight: '500', marginBottom: 8 },
+  readinessSub: { color: CappColors.accentMuted, fontSize: 12 },
+  ringOuter: {
+    width: 72, height: 72, borderRadius: 36,
+    borderWidth: 2, borderColor: 'rgba(198,241,53,0.25)',
+    alignItems: 'center', justifyContent: 'center',
   },
-  scrollContent: {
-    paddingHorizontal: CappSpacing.xl,
-    paddingBottom: CappSpacing.xxl,
+  ringFill: {
+    width: 58, height: 58, borderRadius: 29,
+    backgroundColor: 'rgba(198,241,53,0.12)',
+    borderWidth: 2, borderColor: CappColors.accent,
+    alignItems: 'center', justifyContent: 'center',
   },
-  centered: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  header: {
-    marginTop: CappSpacing.sm,
-    marginBottom: CappSpacing.lg,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  greeting: {
-    color: CappColors.textSecondary,
-    fontSize: 13,
-    letterSpacing: 2,
-    fontWeight: '500',
-  },
-  username: {
-    marginTop: CappSpacing.xxs,
-    color: CappColors.textPrimary,
-    fontSize: 26,
-    fontWeight: '700',
-  },
-  profileBtn: {
-    width: 40,
-    height: 40,
-  },
-  profileAvatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: CappColors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    color: CappColors.textOnAccent,
-    fontWeight: '800',
-    fontSize: 18,
-  },
-  readinessOuter: {
-    borderRadius: CappSpacing.cornerLarge,
-    borderWidth: 1,
-    borderColor: CappColors.readinessBorder,
-    overflow: 'hidden',
-  },
-  readinessGradient: {
-    padding: CappSpacing.xl,
-  },
-  readinessLabel: {
-    color: CappColors.accentMuted,
-    fontSize: 11,
-    letterSpacing: 1.2,
-    fontWeight: '600',
-  },
-  scoreRow: {
-    marginTop: CappSpacing.sm,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-  },
-  scoreMain: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-  },
-  scoreNum: {
-    color: CappColors.accent,
-    fontSize: 56,
-    fontWeight: '800',
-    lineHeight: 56,
-  },
-  scorePct: {
-    color: CappColors.accent,
-    fontSize: 18,
-    fontWeight: '500',
-    marginBottom: 8,
-    marginLeft: 2,
-  },
-  barBlock: {
-    marginTop: CappSpacing.md,
-  },
-  barTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: CappColors.readinessBarTrack,
-    overflow: 'hidden',
-  },
-  barFill: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: CappColors.accent,
-  },
-  readinessSub: {
-    marginTop: CappSpacing.sm,
-    color: CappColors.accentMuted,
-    fontSize: 12,
-    fontWeight: '500',
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: CappSpacing.sm,
-    marginTop: CappSpacing.md,
-  },
+  ringPct: { color: CappColors.accent, fontSize: 13, fontWeight: '700' },
+  barTrack: { height: 3, borderRadius: 2, backgroundColor: 'rgba(198,241,53,0.15)', overflow: 'hidden' },
+  barFill: { height: 3, borderRadius: 2 },
+  chips: { flexDirection: 'row', gap: CappSpacing.sm },
   chip: {
-    paddingHorizontal: CappSpacing.md + 2,
-    paddingVertical: CappSpacing.xs + 2,
-    borderRadius: 999,
-    backgroundColor: 'rgba(198, 241, 53, 0.12)',
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: CappSpacing.sm + 2, paddingVertical: CappSpacing.xs + 1,
+    borderRadius: 999, backgroundColor: 'rgba(198,241,53,0.1)',
   },
-  chipText: {
-    color: CappColors.accent,
-    fontSize: 10,
-    fontWeight: '500',
-  },
-  statsGrid: {
-    marginTop: CappSpacing.lg,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: CappSpacing.sm,
-  },
+  chipText: { color: CappColors.accent, fontSize: 10, fontWeight: '500' },
+
+  // Stats row
+  statsRow: { flexDirection: 'row', gap: CappSpacing.sm },
   statCard: {
-    width: '48%',
-    backgroundColor: CappColors.surface,
-    borderWidth: 1,
-    borderColor: CappColors.border,
-    borderRadius: CappSpacing.cornerMedium,
-    padding: CappSpacing.lg,
+    flex: 1, backgroundColor: CappColors.surface, borderWidth: 1,
+    borderColor: CappColors.border, borderRadius: CappSpacing.cornerMedium,
+    padding: CappSpacing.md, gap: 3, alignItems: 'flex-start',
   },
-  statValue: {
-    color: CappColors.textPrimary,
-    fontSize: 24,
-    fontWeight: '700',
+  statValue: { color: CappColors.textPrimary, fontSize: 20, fontWeight: '700' },
+  statValueAccent: { color: CappColors.accent },
+  statLabel: { color: CappColors.textSecondary, fontSize: 10 },
+
+  // Workout card
+  workoutCard: {
+    backgroundColor: CappColors.surface, borderWidth: 1, borderColor: CappColors.border,
+    borderRadius: CappSpacing.cornerLarge, overflow: 'hidden',
   },
-  statLabel: {
-    marginTop: CappSpacing.xs,
-    color: CappColors.textSecondary,
-    fontSize: 12,
+  workoutCardTop: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start',
+    padding: CappSpacing.lg, paddingBottom: CappSpacing.md,
   },
-  statDelta: {
-    marginTop: CappSpacing.xs,
-    color: CappColors.accent,
-    fontSize: 11,
-    fontWeight: '500',
+  workoutKicker: { color: CappColors.textSecondary, fontSize: 10, fontWeight: '700', letterSpacing: 1.2 },
+  workoutTitle: { color: CappColors.textPrimary, fontSize: 20, fontWeight: '700', marginTop: 2 },
+  durationBadge: {
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: CappSpacing.sm, paddingVertical: 4,
+    backgroundColor: CappColors.background, borderRadius: 8,
   },
-  sectionHeader: {
-    marginTop: CappSpacing.xl,
-    marginBottom: CappSpacing.sm,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  durationText: { color: CappColors.textSecondary, fontSize: 11 },
+  exerciseList: { borderTopWidth: 1, borderTopColor: CappColors.border },
+  exRow: {
+    flexDirection: 'row', alignItems: 'center', gap: CappSpacing.md,
+    paddingHorizontal: CappSpacing.lg, paddingVertical: CappSpacing.md,
   },
-  sectionLabel: {
-    color: CappColors.textSecondary,
-    fontSize: 11,
-    fontWeight: '600',
-    letterSpacing: 1.2,
+  exRowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: CappColors.border },
+  exNum: {
+    width: 22, height: 22, borderRadius: 6,
+    backgroundColor: CappColors.background, borderWidth: 1, borderColor: CappColors.border,
+    alignItems: 'center', justifyContent: 'center',
   },
-  focusPill: {
-    borderRadius: 999,
-    paddingHorizontal: CappSpacing.md,
-    paddingVertical: CappSpacing.xs + 1,
-    backgroundColor: 'rgba(198, 241, 53, 0.12)',
+  exNumText: { color: CappColors.textTertiary, fontSize: 11, fontWeight: '700' },
+  exName: { flex: 1, color: CappColors.textPrimary, fontSize: 14 },
+  exDetail: { color: CappColors.textSecondary, fontSize: 12, fontWeight: '500' },
+  startBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: CappSpacing.sm,
+    backgroundColor: CappColors.accent, margin: CappSpacing.lg,
+    borderRadius: CappSpacing.cornerMedium, paddingVertical: CappSpacing.md + 2,
   },
-  focusPillText: {
-    color: CappColors.accent,
-    fontSize: 10,
-    fontWeight: '600',
+  startBtnText: { color: CappColors.textOnAccent, fontWeight: '700', fontSize: 15 },
+
+  // Recent sessions
+  sectionLabel: { color: CappColors.textSecondary, fontSize: 11, fontWeight: '600', letterSpacing: 1.2, marginBottom: CappSpacing.sm },
+  sessionList: {
+    backgroundColor: CappColors.surface, borderWidth: 1, borderColor: CappColors.border,
+    borderRadius: CappSpacing.cornerLarge, paddingHorizontal: CappSpacing.lg,
   },
-  todayCard: {
-    backgroundColor: CappColors.surface,
-    borderWidth: 1,
-    borderColor: CappColors.border,
-    borderRadius: CappSpacing.cornerLarge,
-    paddingHorizontal: CappSpacing.lg,
-    paddingVertical: CappSpacing.sm,
+  sessionRow: { flexDirection: 'row', alignItems: 'center', gap: CappSpacing.md, paddingVertical: CappSpacing.md },
+  sessionRowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: CappColors.border },
+  sessionCheck: {
+    width: 24, height: 24, borderRadius: 12,
+    backgroundColor: 'rgba(198,241,53,0.12)', alignItems: 'center', justifyContent: 'center',
   },
-  exerciseRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: CappSpacing.sm,
-    borderBottomColor: CappColors.border,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: CappSpacing.md,
-  },
-  exerciseRowLast: {
-    borderBottomWidth: 0,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 8,
-    backgroundColor: CappColors.accent,
-  },
-  dotMuted: {
-    backgroundColor: CappColors.borderMuted,
-  },
-  exerciseName: {
-    flex: 1,
-    color: CappColors.textPrimary,
-    fontSize: 14,
-  },
-  exerciseNameMuted: {
-    color: CappColors.textSecondary,
-  },
-  exerciseDetail: {
-    color: CappColors.textSecondary,
-    fontSize: 12,
-  },
-  exerciseDetailMuted: {
-    color: CappColors.textTertiary,
-  },
-  historyList: {
-    gap: CappSpacing.sm,
-  },
-  historyCard: {
-    backgroundColor: CappColors.surface,
-    borderWidth: 1,
-    borderColor: CappColors.border,
-    borderRadius: CappSpacing.cornerLarge,
-    padding: CappSpacing.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: CappSpacing.md,
-  },
-  historyInfo: {
-    flex: 1,
-  },
-  historyFocus: {
-    color: CappColors.textPrimary,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  historyMeta: {
-    color: CappColors.textSecondary,
-    fontSize: 12,
-    marginTop: 2,
-  },
-  historyBadge: {
-    width: 28,
-    height: 28,
-    borderRadius: 28,
-    backgroundColor: '#1A2A08',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  historyBadgeText: {
-    color: CappColors.accent,
-    fontWeight: '800',
-    fontSize: 12,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.85)',
-    justifyContent: 'center',
-    padding: CappSpacing.xl,
-  },
-  modalContent: {
-    backgroundColor: '#1A1A1A',
-    borderRadius: CappSpacing.cornerLarge,
-    padding: CappSpacing.xl,
-    borderWidth: 1,
-    borderColor: '#333',
-  },
-  modalTitle: {
-    color: CappColors.textPrimary,
-    fontSize: 20,
-    fontWeight: '700',
-    marginBottom: CappSpacing.xl,
-  },
-  inputLabel: {
-    color: CappColors.textSecondary,
-    fontSize: 12,
-    marginBottom: 8,
-  },
-  input: {
-    backgroundColor: '#0D0D0D',
-    borderWidth: 1,
-    borderColor: '#333',
-    borderRadius: 8,
-    padding: CappSpacing.md,
-    color: CappColors.textPrimary,
-    fontSize: 16,
-    marginBottom: CappSpacing.xl,
-  },
-  modalActions: {
-    flexDirection: 'row',
-    gap: CappSpacing.md,
-  },
-  modalBtnCancel: {
-    flex: 1,
-    paddingVertical: CappSpacing.md,
-    alignItems: 'center',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#333',
-  },
-  modalBtnCancelText: {
-    color: CappColors.textSecondary,
-    fontWeight: '600',
-  },
-  modalBtnConfirm: {
-    flex: 2,
-    backgroundColor: CappColors.accent,
-    paddingVertical: CappSpacing.md,
-    alignItems: 'center',
-    borderRadius: 8,
-  },
-  modalBtnConfirmText: {
-    color: CappColors.textOnAccent,
-    fontWeight: '700',
-  },
+  sessionInfo: { flex: 1 },
+  sessionFocus: { color: CappColors.textPrimary, fontSize: 13, fontWeight: '600' },
+  sessionMeta: { color: CappColors.textSecondary, fontSize: 11, marginTop: 1 },
+  sessionVol: { color: CappColors.accent, fontSize: 12, fontWeight: '600' },
 });
-
-

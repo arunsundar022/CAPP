@@ -1,0 +1,301 @@
+[
+  {
+    "id": "dead_hang",
+    "name": "Dead Hang",
+    "category": "pull",
+    "trackingType": "hold",
+    "difficulty": 1,
+    "equipment": ["pull_up_bar", "gymnastic_rings", "parallel_bars"],
+    "musclesPrimary": ["lats", "forearms"],
+    "musclesSecondary": ["traps", "shoulders"],
+    "instructions": [
+      "Grip the bar shoulder-width apart with an overhand grip.",
+      "Let your body hang completely relaxed — fully extend your elbows.",
+      "Keep your shoulders active by slightly depressing your shoulder blades.",
+      "Breathe steadily and hold for the target duration."
+    ],
+    "commonMistakes": ["Shrugging shoulders up to ears", "Bending the elbows"],
+    "progressionTo": ["scap_pulls"],
+    "imageAsset": "dead_hang",
+    "linkedSkillId": "dead_hang"
+  },
+  {
+    "id": "scap_pulls",
+    "name": "Scapular Pull-ups",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["traps", "rhomboids"],
+    "musclesSecondary": ["lats"],
+    "instructions": [
+      "Start in a dead hang with arms fully extended.",
+      "Without bending your elbows, depress and retract your shoulder blades.",
+      "You should rise 3–5 cm. Hold briefly at the top.",
+      "Lower back to dead hang under control."
+    ],
+    "commonMistakes": ["Bending elbows", "Using momentum"],
+    "regressionFrom": ["dead_hang"],
+    "progressionTo": ["band_assisted_pullup", "pullup_negative"],
+    "imageAsset": "scap_pulls",
+    "linkedSkillId": "scap_pull"
+  },
+  {
+    "id": "inverted_row",
+    "name": "Inverted Row",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["parallel_bars", "gymnastic_rings"],
+    "musclesPrimary": ["upper_back", "rhomboids"],
+    "musclesSecondary": ["biceps", "traps"],
+    "instructions": [
+      "Set a bar or rings at hip height. Lie underneath it.",
+      "Grip with both hands, body straight from head to heels.",
+      "Pull your chest to the bar, squeezing shoulder blades together.",
+      "Lower under control until arms are fully extended."
+    ],
+    "commonMistakes": ["Hips sagging", "Only using arms — forget back muscles"],
+    "progressionTo": ["pullup_negative"],
+    "imageAsset": "inverted_row"
+  },
+  {
+    "id": "band_assisted_pullup",
+    "name": "Band-Assisted Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["pull_up_bar", "resistance_bands"],
+    "musclesPrimary": ["lats", "biceps"],
+    "musclesSecondary": ["traps", "rhomboids"],
+    "instructions": [
+      "Loop a resistance band over the bar and step or kneel in it.",
+      "Grip the bar with an overhand grip, slightly wider than shoulders.",
+      "Pull your chin over the bar, leading with your elbows.",
+      "Lower slowly to a full dead hang."
+    ],
+    "commonMistakes": ["Kipping", "Not reaching full extension at bottom"],
+    "regressionFrom": ["scap_pulls"],
+    "progressionTo": ["pullup_negative"],
+    "imageAsset": "band_assisted_pullup"
+  },
+  {
+    "id": "pullup_negative",
+    "name": "Negative Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "biceps"],
+    "musclesSecondary": ["traps", "rhomboids", "forearms"],
+    "instructions": [
+      "Jump or step up to hold chin above bar.",
+      "Take 5–8 seconds to lower yourself to a dead hang.",
+      "Keep the descent controlled — resist gravity the entire way down.",
+      "Step back up and repeat."
+    ],
+    "commonMistakes": ["Dropping too fast", "Not reaching full extension at bottom"],
+    "regressionFrom": ["band_assisted_pullup"],
+    "progressionTo": ["pullup_strict"],
+    "imageAsset": "pullup_negative",
+    "linkedSkillId": "pullup_strict"
+  },
+  {
+    "id": "pullup_strict",
+    "name": "Strict Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["pull_up_bar", "gymnastic_rings", "parallel_bars"],
+    "musclesPrimary": ["lats", "biceps"],
+    "musclesSecondary": ["traps", "rhomboids", "forearms"],
+    "instructions": [
+      "Hang from the bar with an overhand grip, shoulder-width apart.",
+      "Engage your shoulder blades — pull them down and back.",
+      "Drive your elbows toward your hips as you pull your chin over the bar.",
+      "Pause briefly at the top, then lower with full control to a dead hang."
+    ],
+    "commonMistakes": ["Kipping or swinging", "Shrugging at the top", "Not reaching full extension"],
+    "regressionFrom": ["pullup_negative"],
+    "progressionTo": ["chinup", "pullup_close_grip", "chest_to_bar"],
+    "imageAsset": "pullup_strict",
+    "linkedSkillId": "pullup_strict"
+  },
+  {
+    "id": "chinup",
+    "name": "Chin-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["biceps", "lats"],
+    "musclesSecondary": ["traps", "chest"],
+    "instructions": [
+      "Grip the bar with a supinated (underhand) grip, shoulder-width apart.",
+      "Pull your chin above the bar, keeping elbows close to your sides.",
+      "Squeeze the biceps at the top.",
+      "Lower under full control to a dead hang."
+    ],
+    "commonMistakes": ["Flaring elbows outward", "Using momentum"],
+    "regressionFrom": ["pullup_strict"],
+    "progressionTo": ["archer_pullup"],
+    "imageAsset": "chinup"
+  },
+  {
+    "id": "pullup_close_grip",
+    "name": "Close-Grip Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["lats", "biceps"],
+    "musclesSecondary": ["traps"],
+    "instructions": [
+      "Grip the bar with hands 10–15 cm apart, overhand grip.",
+      "Pull up until chin clears the bar, keeping elbows tight.",
+      "Control the descent back to full extension."
+    ],
+    "regressionFrom": ["pullup_strict"],
+    "progressionTo": ["chest_to_bar"],
+    "imageAsset": "pullup_close_grip"
+  },
+  {
+    "id": "lsit_pullup",
+    "name": "L-Sit Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "biceps", "abs"],
+    "musclesSecondary": ["hip_flexors", "traps"],
+    "instructions": [
+      "Hang from the bar and lift your legs to 90°, forming an L shape.",
+      "Hold the L position throughout the rep.",
+      "Pull your chin over the bar, maintaining the L.",
+      "Lower under control without dropping the legs."
+    ],
+    "commonMistakes": ["Legs dropping during the pull", "Bending the knees"],
+    "regressionFrom": ["pullup_strict"],
+    "progressionTo": ["archer_pullup"],
+    "imageAsset": "lsit_pullup"
+  },
+  {
+    "id": "archer_pullup",
+    "name": "Archer Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["lats", "biceps"],
+    "musclesSecondary": ["traps", "shoulders"],
+    "instructions": [
+      "Take a wide grip on the bar — wider than shoulder-width.",
+      "Pull toward one hand while the other arm extends straight to the side.",
+      "Alternate sides each rep.",
+      "Keep the extended arm as straight as possible."
+    ],
+    "commonMistakes": ["Not straightening the extending arm", "Using too much momentum"],
+    "regressionFrom": ["pullup_strict", "lsit_pullup"],
+    "progressionTo": ["chest_to_bar"],
+    "imageAsset": "archer_pullup"
+  },
+  {
+    "id": "chest_to_bar",
+    "name": "Chest-to-Bar Pull-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["lats", "biceps", "upper_back"],
+    "musclesSecondary": ["traps", "rhomboids"],
+    "instructions": [
+      "Start in a dead hang with an overhand grip.",
+      "Generate explosive power to pull your sternum all the way to the bar.",
+      "Focus on driving your elbows back behind your body.",
+      "Lower under control to a dead hang."
+    ],
+    "commonMistakes": ["Only getting chin over bar", "Excessive kipping"],
+    "regressionFrom": ["archer_pullup"],
+    "progressionTo": ["muscle_up_transition"],
+    "imageAsset": "chest_to_bar",
+    "linkedSkillId": "chest_to_bar"
+  },
+  {
+    "id": "muscle_up_transition",
+    "name": "Muscle-up Transition",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "triceps", "chest"],
+    "musclesSecondary": ["biceps", "shoulders"],
+    "instructions": [
+      "From a chest-to-bar pull-up, transition by leaning forward over the bar.",
+      "Rotate your wrists over the bar and press into a dip position.",
+      "Focus on the transition — this is the hardest part.",
+      "Practice from a box or assisted until smooth."
+    ],
+    "commonMistakes": ["Rushing the transition", "Pulling without sufficient height"],
+    "regressionFrom": ["chest_to_bar"],
+    "progressionTo": ["muscle_up"],
+    "imageAsset": "muscle_up_transition"
+  },
+  {
+    "id": "muscle_up",
+    "name": "Muscle-up",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "triceps", "chest", "biceps"],
+    "musclesSecondary": ["shoulders", "traps"],
+    "instructions": [
+      "From a dead hang, generate explosive upward momentum.",
+      "Pull your chest explosively above bar height.",
+      "Transition your hands over the bar and press into a dip lockout.",
+      "Lower with control back to dead hang."
+    ],
+    "commonMistakes": ["Insufficient chest-to-bar strength", "Weak transition", "Dropping fast"],
+    "regressionFrom": ["muscle_up_transition"],
+    "imageAsset": "muscle_up",
+    "linkedSkillId": "muscle_up"
+  },
+  {
+    "id": "ring_row",
+    "name": "Ring Row",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["gymnastic_rings"],
+    "musclesPrimary": ["upper_back", "rhomboids"],
+    "musclesSecondary": ["biceps", "traps"],
+    "instructions": [
+      "Set rings at waist height. Walk feet forward until body is at an angle.",
+      "Row by pulling the rings to your chest, squeezing shoulder blades.",
+      "The more horizontal your body, the harder the exercise.",
+      "Lower under control until arms are fully extended."
+    ],
+    "regressionFrom": [],
+    "progressionTo": ["pullup_negative"],
+    "imageAsset": "ring_row"
+  },
+  {
+    "id": "face_pull_band",
+    "name": "Band Face Pull",
+    "category": "pull",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["resistance_bands"],
+    "musclesPrimary": ["rhomboids", "traps"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Anchor a band at face height. Hold one end in each hand.",
+      "Pull the band toward your face, flaring elbows to the sides.",
+      "Externally rotate shoulders at the end of the pull.",
+      "Control the return."
+    ],
+    "regressionFrom": [],
+    "progressionTo": [],
+    "imageAsset": "face_pull_band"
+  }
+]

@@ -9,8 +9,8 @@ export const CappColors = {
   borderMuted: '#2A2A2A',
 
   textPrimary: '#FFFFFF',
-  textSecondary: '#555555',
-  textTertiary: '#888888',
+  textSecondary: '#888888',
+  textTertiary: '#555555',
   textOnAccent: '#0A0A0A',
 
   accent: '#C6F135',

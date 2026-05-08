@@ -1,0 +1,312 @@
+[
+  {
+    "id": "wall_pushup",
+    "name": "Wall Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["chest", "shoulders"],
+    "musclesSecondary": ["triceps"],
+    "instructions": [
+      "Stand facing a wall, arms extended at shoulder height.",
+      "Place hands flat on the wall, slightly wider than shoulders.",
+      "Bend elbows to bring chest toward the wall.",
+      "Push back to start, keeping body straight."
+    ],
+    "progressionTo": ["incline_pushup"],
+    "imageAsset": "wall_pushup"
+  },
+  {
+    "id": "incline_pushup",
+    "name": "Incline Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["chest", "shoulders"],
+    "musclesSecondary": ["triceps"],
+    "instructions": [
+      "Place hands on an elevated surface — a bench, step, or table.",
+      "Walk feet back until your body is at a diagonal angle.",
+      "Lower your chest to the surface, keeping elbows at 45°.",
+      "Push back to start with a straight body."
+    ],
+    "commonMistakes": ["Hips sagging", "Flaring elbows past 90°"],
+    "regressionFrom": ["wall_pushup"],
+    "progressionTo": ["pushup_strict"],
+    "imageAsset": "incline_pushup"
+  },
+  {
+    "id": "pushup_strict",
+    "name": "Strict Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["chest", "triceps"],
+    "musclesSecondary": ["shoulders", "abs"],
+    "instructions": [
+      "Start in a high plank. Hands slightly wider than shoulder-width.",
+      "Lower your chest to the floor — elbows at roughly 45°.",
+      "Keep the body rigid: head, hips, and heels in a straight line.",
+      "Push back to full arm extension without flaring elbows."
+    ],
+    "commonMistakes": ["Hips rising first", "Elbows flaring to 90°", "Partial range of motion"],
+    "regressionFrom": ["incline_pushup"],
+    "progressionTo": ["pushup_diamond", "pushup_wide", "archer_pushup"],
+    "imageAsset": "pushup_strict",
+    "linkedSkillId": "pushup_strict"
+  },
+  {
+    "id": "pushup_diamond",
+    "name": "Diamond Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["triceps", "chest"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Form a diamond shape with thumbs and index fingers on the floor.",
+      "Lower chest toward your hands, elbows pointing backward.",
+      "Press back up, feeling the triceps working.",
+      "Keep core tight throughout."
+    ],
+    "regressionFrom": ["pushup_strict"],
+    "progressionTo": ["pike_pushup"],
+    "imageAsset": "pushup_diamond"
+  },
+  {
+    "id": "pushup_wide",
+    "name": "Wide Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["chest"],
+    "musclesSecondary": ["shoulders", "triceps"],
+    "instructions": [
+      "Place hands much wider than shoulder-width.",
+      "Lower your chest toward the ground, feeling a stretch across the chest.",
+      "Press back up without locking elbows aggressively."
+    ],
+    "regressionFrom": ["pushup_strict"],
+    "progressionTo": ["archer_pushup"],
+    "imageAsset": "pushup_wide"
+  },
+  {
+    "id": "archer_pushup",
+    "name": "Archer Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["chest", "triceps"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Start wide like a wide push-up.",
+      "Shift your weight to one arm as you lower, extending the other arm straight.",
+      "Alternate sides each rep.",
+      "The extending arm should be as straight as possible."
+    ],
+    "regressionFrom": ["pushup_wide"],
+    "progressionTo": [],
+    "imageAsset": "archer_pushup"
+  },
+  {
+    "id": "decline_pushup",
+    "name": "Decline Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["upper_chest", "shoulders"],
+    "musclesSecondary": ["triceps"],
+    "instructions": [
+      "Place feet on an elevated surface, hands on the floor.",
+      "Lower your chest toward the ground.",
+      "The higher your feet, the more upper chest and shoulder activation.",
+      "Press back to full extension."
+    ],
+    "regressionFrom": ["pushup_strict"],
+    "progressionTo": ["pike_pushup"],
+    "imageAsset": "decline_pushup"
+  },
+  {
+    "id": "pike_pushup",
+    "name": "Pike Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "triceps"],
+    "musclesSecondary": ["traps"],
+    "instructions": [
+      "Start in a downward-dog position — hips high, body forming an inverted V.",
+      "Lower the top of your head toward the floor between your hands.",
+      "Press back up to downward-dog position.",
+      "Keep the hips high throughout."
+    ],
+    "commonMistakes": ["Hips dropping during the movement", "Neck strain from looking up"],
+    "regressionFrom": ["decline_pushup"],
+    "progressionTo": ["elevated_pike_pushup", "wall_handstand_hold"],
+    "imageAsset": "pike_pushup",
+    "linkedSkillId": "pike_pushup"
+  },
+  {
+    "id": "elevated_pike_pushup",
+    "name": "Elevated Pike Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "triceps"],
+    "musclesSecondary": ["traps"],
+    "instructions": [
+      "Place feet on a box or bench, walk hands in close to create a steep V shape.",
+      "Lower the crown of your head toward the floor.",
+      "Press back to the elevated pike position.",
+      "The steeper the angle, the closer to a handstand push-up."
+    ],
+    "regressionFrom": ["pike_pushup"],
+    "progressionTo": ["handstand_pushup_negative"],
+    "imageAsset": "elevated_pike_pushup"
+  },
+  {
+    "id": "wall_handstand_hold",
+    "name": "Wall Handstand Hold",
+    "category": "push",
+    "trackingType": "hold",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "traps"],
+    "musclesSecondary": ["abs", "triceps"],
+    "instructions": [
+      "Kick up to a handstand facing the wall. Chest faces the wall (facing away is advanced).",
+      "Point toes to the ceiling. Squeeze glutes, push the floor away.",
+      "Keep shoulders active — push up through the shoulders.",
+      "Hold for the target time."
+    ],
+    "commonMistakes": ["Banana back (arching excessively)", "Shoulders collapsing"],
+    "regressionFrom": ["pike_pushup"],
+    "progressionTo": ["handstand_pushup_negative"],
+    "imageAsset": "wall_handstand_hold"
+  },
+  {
+    "id": "handstand_pushup_negative",
+    "name": "Negative Handstand Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "triceps"],
+    "musclesSecondary": ["traps", "abs"],
+    "instructions": [
+      "Kick into a wall handstand.",
+      "Lower your head to the floor in 4–5 seconds.",
+      "Use a yoga mat under your head for safety.",
+      "Kick back up and repeat."
+    ],
+    "regressionFrom": ["wall_handstand_hold", "elevated_pike_pushup"],
+    "progressionTo": ["handstand_pushup"],
+    "imageAsset": "handstand_pushup_negative"
+  },
+  {
+    "id": "handstand_pushup",
+    "name": "Handstand Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "triceps"],
+    "musclesSecondary": ["traps", "abs"],
+    "instructions": [
+      "Kick up to a wall handstand.",
+      "Lower your head to the floor with control.",
+      "Press back to full lockout, pushing up through the shoulders.",
+      "Maintain hollow body position throughout."
+    ],
+    "commonMistakes": ["Collapsing at the top", "Not achieving full lockout"],
+    "regressionFrom": ["handstand_pushup_negative"],
+    "imageAsset": "handstand_pushup",
+    "linkedSkillId": "handstand_pushup"
+  },
+  {
+    "id": "dip_bench",
+    "name": "Bench Dip",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["triceps", "chest"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Sit on the edge of a bench or chair, hands gripping the edge.",
+      "Walk feet forward, lower your body by bending the elbows.",
+      "Keep the back close to the bench.",
+      "Press back up to full extension."
+    ],
+    "progressionTo": ["dip_strict"],
+    "imageAsset": "dip_bench"
+  },
+  {
+    "id": "dip_strict",
+    "name": "Parallel Bar Dip",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["parallel_bars", "dip_bars"],
+    "musclesPrimary": ["chest", "triceps"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Support yourself on parallel bars, arms fully extended.",
+      "Lean slightly forward and lower by bending at the elbows.",
+      "Descend until shoulders are below elbow level.",
+      "Press back up to full lockout."
+    ],
+    "commonMistakes": ["Not leaning forward enough", "Partial range of motion"],
+    "regressionFrom": ["dip_bench"],
+    "progressionTo": ["ring_dip"],
+    "imageAsset": "dip_strict"
+  },
+  {
+    "id": "ring_dip",
+    "name": "Ring Dip",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["gymnastic_rings"],
+    "musclesPrimary": ["chest", "triceps"],
+    "musclesSecondary": ["shoulders"],
+    "instructions": [
+      "Support on rings, turn rings out at the top.",
+      "Lower by bending elbows, keeping rings close to the body.",
+      "Descend until shoulders are below elbows.",
+      "Press to lockout, turning rings out at the top."
+    ],
+    "commonMistakes": ["Rings drifting wide", "Not turning rings out at lockout"],
+    "regressionFrom": ["dip_strict"],
+    "imageAsset": "ring_dip"
+  },
+  {
+    "id": "pseudo_planche_pushup",
+    "name": "Pseudo Planche Push-up",
+    "category": "push",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["shoulders", "chest"],
+    "musclesSecondary": ["triceps", "abs"],
+    "instructions": [
+      "Set up in push-up position but lean forward so shoulders are over or past the hands.",
+      "Point fingers backward.",
+      "Lower with elbows tracking back, not out.",
+      "Press back up maintaining the forward lean."
+    ],
+    "commonMistakes": ["Not maintaining forward lean", "Elbows flaring"],
+    "regressionFrom": ["pushup_strict"],
+    "progressionTo": [],
+    "imageAsset": "pseudo_planche_pushup"
+  }
+]

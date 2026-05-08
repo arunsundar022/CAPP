@@ -1,9 +1,12 @@
-import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { DefaultTheme } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
 import type { RootTabParamList } from './types';
 import HomeScreen from '../screens/HomeScreen';
 import SkillsScreen from '../screens/SkillsScreen';
-import WorkoutScreen from '../screens/WorkoutScreen';
+import WorkoutStack from './WorkoutStack';
+import ProgressScreen from '../screens/ProgressScreen';
 import HealthScreen from '../screens/HealthScreen';
 import { CappColors } from '../theme';
 
@@ -14,7 +17,7 @@ const navTheme = {
   colors: {
     ...DefaultTheme.colors,
     background: CappColors.background,
-    card: '#0F0F0F',
+    card: CappColors.background,
     text: CappColors.textPrimary,
     border: CappColors.border,
     primary: CappColors.accent,
@@ -22,29 +25,59 @@ const navTheme = {
   },
 };
 
+export { navTheme };
+
 export default function AppTabs() {
   return (
-    <NavigationContainer theme={navTheme}>
-      <Tab.Navigator
-        screenOptions={{
-          headerShown: false,
-          tabBarActiveTintColor: CappColors.accent,
-          tabBarInactiveTintColor: CappColors.textSecondary,
-          tabBarStyle: {
-            backgroundColor: '#0F0F0F',
-            borderTopColor: CappColors.border,
-          },
-          tabBarLabelStyle: {
-            fontSize: 11,
-            fontWeight: '600',
-          },
-        }}
-      >
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name="Skills" component={SkillsScreen} />
-        <Tab.Screen name="Workout" component={WorkoutScreen} />
-        <Tab.Screen name="Health" component={HealthScreen} />
-      </Tab.Navigator>
-    </NavigationContainer>
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: CappColors.accent,
+        tabBarInactiveTintColor: CappColors.textSecondary,
+        tabBarStyle: {
+          backgroundColor: CappColors.background,
+          borderTopColor: CappColors.border,
+          borderTopWidth: 1,
+          // Remove iOS default tab bar shadow
+          elevation: 0,
+          shadowOpacity: 0,
+          shadowRadius: 0,
+          shadowOffset: { width: 0, height: 0 },
+        },
+        tabBarBackground: () => (
+          <View style={{ flex: 1, backgroundColor: CappColors.background }} />
+        ),
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600',
+        },
+      }}
+    >
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} /> }}
+      />
+      <Tab.Screen
+        name="Skills"
+        component={SkillsScreen}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="trophy" size={size} color={color} /> }}
+      />
+      <Tab.Screen
+        name="Workout"
+        component={WorkoutStack}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="barbell" size={size} color={color} /> }}
+      />
+      <Tab.Screen
+        name="Progress"
+        component={ProgressScreen}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart" size={size} color={color} /> }}
+      />
+      <Tab.Screen
+        name="Health"
+        component={HealthScreen}
+        options={{ tabBarIcon: ({ color, size }) => <Ionicons name="heart" size={size} color={color} /> }}
+      />
+    </Tab.Navigator>
   );
 }

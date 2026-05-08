@@ -1,0 +1,311 @@
+[
+  {
+    "id": "plank",
+    "name": "Plank",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["obliques", "shoulders", "glutes"],
+    "instructions": [
+      "Lie face down, then raise onto forearms and toes.",
+      "Keep your body in a straight line from head to heels.",
+      "Squeeze glutes and abs — don't let hips sag or pike.",
+      "Breathe steadily and hold for the target time."
+    ],
+    "commonMistakes": ["Hips sagging down", "Hips piking up", "Holding breath"],
+    "progressionTo": ["side_plank", "hollow_body_hold"],
+    "imageAsset": "plank",
+    "linkedSkillId": "plank"
+  },
+  {
+    "id": "side_plank",
+    "name": "Side Plank",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["obliques"],
+    "musclesSecondary": ["abs", "glutes"],
+    "instructions": [
+      "Lie on your side, raise onto one forearm and the side of your foot.",
+      "Stack feet or stagger them for stability.",
+      "Lift hips to form a straight line from head to feet.",
+      "Hold for the target time, then switch sides."
+    ],
+    "progressionTo": ["hollow_body_hold"],
+    "imageAsset": "side_plank"
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead Bug",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 1,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["hip_flexors"],
+    "instructions": [
+      "Lie on your back, arms vertical, knees at 90° above hips.",
+      "Lower opposite arm and leg toward the floor, keeping lower back flat.",
+      "Return and repeat on the other side.",
+      "Never let your lower back arch off the floor."
+    ],
+    "progressionTo": ["hollow_body_hold"],
+    "imageAsset": "dead_bug"
+  },
+  {
+    "id": "hollow_body_hold",
+    "name": "Hollow Body Hold",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["hip_flexors", "obliques"],
+    "instructions": [
+      "Lie on your back, arms overhead. Press your lower back firmly into the floor.",
+      "Lift arms, head, shoulders, and legs off the floor simultaneously.",
+      "Keep legs straight and together, pointing toes.",
+      "Hold the position — lower back must stay flat."
+    ],
+    "commonMistakes": ["Lower back arching", "Bending the knees"],
+    "regressionFrom": ["plank", "dead_bug"],
+    "progressionTo": ["hanging_knee_raise", "tuck_lsit"],
+    "imageAsset": "hollow_body_hold",
+    "linkedSkillId": "hollow_hold"
+  },
+  {
+    "id": "hanging_knee_raise",
+    "name": "Hanging Knee Raise",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["abs", "hip_flexors"],
+    "musclesSecondary": ["lats", "forearms"],
+    "instructions": [
+      "Hang from a bar with an overhand grip.",
+      "Bring both knees toward your chest, curling the pelvis under.",
+      "Lower with control — don't just drop.",
+      "Avoid swinging."
+    ],
+    "regressionFrom": ["hollow_body_hold"],
+    "progressionTo": ["hanging_leg_raise"],
+    "imageAsset": "hanging_knee_raise"
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 3,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["abs", "hip_flexors"],
+    "musclesSecondary": ["lats", "forearms"],
+    "instructions": [
+      "Hang from a bar with an overhand grip.",
+      "Keep legs straight and raise them until parallel to the floor (or higher).",
+      "Curl the pelvis under at the top for full contraction.",
+      "Lower with control."
+    ],
+    "commonMistakes": ["Bending knees", "Swinging"],
+    "regressionFrom": ["hanging_knee_raise"],
+    "progressionTo": ["tuck_lsit", "windshield_wipers"],
+    "imageAsset": "hanging_leg_raise"
+  },
+  {
+    "id": "tuck_lsit",
+    "name": "Tuck L-Sit",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 3,
+    "equipment": ["parallel_bars", "gymnastic_rings"],
+    "musclesPrimary": ["abs", "hip_flexors"],
+    "musclesSecondary": ["triceps", "lats"],
+    "instructions": [
+      "Support yourself on parallel bars or the floor on fists.",
+      "Tuck knees toward chest and lift feet off the ground.",
+      "Keep arms fully extended, push the floor away.",
+      "Hold for target time."
+    ],
+    "commonMistakes": ["Bending elbows", "Not locking out arms"],
+    "regressionFrom": ["hollow_body_hold"],
+    "progressionTo": ["lsit"],
+    "imageAsset": "tuck_lsit",
+    "linkedSkillId": "tuck_lsit"
+  },
+  {
+    "id": "lsit",
+    "name": "L-Sit",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 4,
+    "equipment": ["parallel_bars", "gymnastic_rings"],
+    "musclesPrimary": ["abs", "hip_flexors"],
+    "musclesSecondary": ["triceps", "lats"],
+    "instructions": [
+      "Support on parallel bars or rings, arms fully extended.",
+      "Lift legs to 90° — completely horizontal to the floor.",
+      "Keep legs together and straight. Push the floor away with locked arms.",
+      "Hold for target time."
+    ],
+    "commonMistakes": ["Legs drooping below 90°", "Bending the knees"],
+    "regressionFrom": ["tuck_lsit"],
+    "progressionTo": ["straddle_lsit"],
+    "imageAsset": "lsit",
+    "linkedSkillId": "lsit"
+  },
+  {
+    "id": "straddle_lsit",
+    "name": "Straddle L-Sit",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 4,
+    "equipment": ["parallel_bars", "gymnastic_rings"],
+    "musclesPrimary": ["abs", "hip_flexors", "obliques"],
+    "musclesSecondary": ["triceps", "lats"],
+    "instructions": [
+      "From L-sit position, spread legs wide into a V shape.",
+      "Keep legs at 90° or higher.",
+      "Push firmly through the bars, keeping arms locked.",
+      "Hold for target time."
+    ],
+    "regressionFrom": ["lsit"],
+    "progressionTo": ["dragon_flag_negative"],
+    "imageAsset": "straddle_lsit"
+  },
+  {
+    "id": "v_up",
+    "name": "V-Up",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 2,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["hip_flexors"],
+    "instructions": [
+      "Lie flat on your back, arms overhead, legs straight.",
+      "Simultaneously raise arms and legs toward each other.",
+      "Try to touch your toes at the top.",
+      "Lower with control and repeat."
+    ],
+    "progressionTo": ["hanging_leg_raise"],
+    "imageAsset": "v_up"
+  },
+  {
+    "id": "windshield_wipers",
+    "name": "Windshield Wipers",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["pull_up_bar"],
+    "musclesPrimary": ["obliques", "abs"],
+    "musclesSecondary": ["hip_flexors", "lats"],
+    "instructions": [
+      "Hang from a bar and raise legs to 90° (or higher).",
+      "Rotate both legs to one side, keeping them straight.",
+      "Rotate to the other side — one rep each direction.",
+      "Control the movement — no dropping."
+    ],
+    "regressionFrom": ["hanging_leg_raise"],
+    "progressionTo": ["dragon_flag_negative"],
+    "imageAsset": "windshield_wipers"
+  },
+  {
+    "id": "dragon_flag_negative",
+    "name": "Dragon Flag Negative",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 4,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["obliques", "hip_flexors"],
+    "instructions": [
+      "Lie on a bench, hold the bench behind your head.",
+      "Tuck knees and kick up until your body is vertical.",
+      "Extend and lower your body as one rigid unit — take 4–5 seconds.",
+      "Touch your shoulders to the bench before the next rep."
+    ],
+    "commonMistakes": ["Hinging at the hips", "Dropping too fast"],
+    "regressionFrom": ["straddle_lsit", "windshield_wipers"],
+    "progressionTo": ["dragon_flag"],
+    "imageAsset": "dragon_flag_negative"
+  },
+  {
+    "id": "dragon_flag",
+    "name": "Dragon Flag",
+    "category": "core",
+    "trackingType": "reps",
+    "difficulty": 5,
+    "equipment": ["none"],
+    "musclesPrimary": ["abs"],
+    "musclesSecondary": ["obliques", "hip_flexors", "lats"],
+    "instructions": [
+      "Lie on a bench, grip firmly behind your head.",
+      "Press your upper back into the bench and raise your entire body as one unit.",
+      "Hold briefly at the top, then lower with complete control.",
+      "Never allow the hips to break or fold."
+    ],
+    "commonMistakes": ["Hips sagging mid-movement", "Not holding the rigid position"],
+    "regressionFrom": ["dragon_flag_negative"],
+    "imageAsset": "dragon_flag",
+    "linkedSkillId": "dragon_flag"
+  },
+  {
+    "id": "copenhagen_plank",
+    "name": "Copenhagen Plank",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 3,
+    "equipment": ["none"],
+    "musclesPrimary": ["obliques", "hip_flexors"],
+    "musclesSecondary": ["abs", "glutes"],
+    "instructions": [
+      "Place the top foot on a bench in a side plank position.",
+      "Lift the lower leg or bring it up alongside the top leg.",
+      "Hold with body in a straight line.",
+      "Switch sides."
+    ],
+    "progressionTo": [],
+    "imageAsset": "copenhagen_plank"
+  },
+  {
+    "id": "front_lever_tuck",
+    "name": "Tuck Front Lever",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 4,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "abs"],
+    "musclesSecondary": ["rhomboids", "traps"],
+    "instructions": [
+      "Hang from a bar, pull into an inverted tuck position.",
+      "Keep hips at bar height, back parallel to the floor.",
+      "Push down on the bar with straight arms.",
+      "Hold for target time."
+    ],
+    "commonMistakes": ["Hips below bar level", "Bending elbows"],
+    "progressionTo": ["front_lever_advanced_tuck"],
+    "imageAsset": "front_lever_tuck"
+  },
+  {
+    "id": "front_lever_advanced_tuck",
+    "name": "Advanced Tuck Front Lever",
+    "category": "core",
+    "trackingType": "hold",
+    "difficulty": 5,
+    "equipment": ["pull_up_bar", "gymnastic_rings"],
+    "musclesPrimary": ["lats", "abs"],
+    "musclesSecondary": ["rhomboids", "traps"],
+    "instructions": [
+      "From tuck front lever, extend the knees slightly until thighs are parallel to the floor.",
+      "Keep hips at bar height, back horizontal.",
+      "Push down through straight arms.",
+      "Hold for target time."
+    ],
+    "regressionFrom": ["front_lever_tuck"],
+    "imageAsset": "front_lever_advanced_tuck"
+  }
+]
